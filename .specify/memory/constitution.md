@@ -1,50 +1,68 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Project Constitution — Minimal SaaS Practices
+
+Purpose: Capture the bare minimum operational, security, and governance practices required to run this product as a reliable, maintainable SaaS offering.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+- **Customer-First**: Prioritize data safety, uptime, and clear communication for customers.
+- **Secure by Default**: Defaults favor security and privacy; opt-in requires justification.
+- **Observable & Recoverable**: Systems must be instrumented and recoverable with documented runbooks.
+- **Automate Deployments**: Use CI/CD for all production changes and require automated tests for gatekeeping.
+- **Clear Ownership**: Every service and component has an owner and an on-call rota.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## Minimal SaaS Practices
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- **Security & Privacy**:
+	- Encrypt data in transit (TLS) and at rest where applicable.
+	- Store and access secrets via a secrets manager; do not commit secrets to source control.
+	- Apply least-privilege access for services and human accounts.
+	- Maintain a security incident process and notify affected customers per policy.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- **Availability & Reliability**:
+	- Define an availability target (e.g., 99.9%) and monitor it.
+	- Use health checks and automated restarts; design for graceful degradation.
+	- Run regular backups for customer data and verify restores periodically.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- **Observability & Monitoring**:
+	- Emit structured logs, metrics, and traces for key flows (auth, billing, API errors).
+	- Alert on SLO/SLA breaches, error-rate spikes, latency regressions, and failed backups.
+	- Retain logs/metrics for a documented retention period sufficient for debugging and audits.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- **CI/CD & Deployments**:
+	- All changes go through PRs with automated unit and integration tests.
+	- Use automated pipelines for build → test → deploy with environment promotion (staging → canary → prod).
+	- Support safe rollbacks and have a documented rollback procedure.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Data Portability & Export**:
+	- Provide an export mechanism for customer data in a standard format (JSON/CSV) upon request.
+	- Document retention, deletion, and disposal policies.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- **Compliance & Legal**:
+	- Maintain a minimal mapping of applicable regulations (e.g., GDPR, CCPA) and responsible contacts.
+	- Keep records of data processing and consent where required.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Incident Response & Support**:
+	- Define an incident severity matrix and notification rules.
+	- Maintain runbooks for common incidents; on-call engineers must be able to follow them.
+	- Communicate incidents to customers transparently with status pages and postmortems for sev1/2 incidents.
+
+- **Billing & Metrics**:
+	- Track business-critical metrics (MAU, ARR, churn) and system metrics that affect them.
+	- Ensure billing-related actions are auditable and reversible where possible.
+
+- **Change Management & Reviews**:
+	- Require code review and at least one approver for production-impacting changes.
+	- Major architectural or data-model changes require a migration plan and rollback strategy.
+
+- **Ownership & Review Cadence**:
+	- Assign owners for services, infra, security, and compliance.
+	- Review this constitution at least annually or after major incidents.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Amendments: Changes to this document must be proposed in a PR, reviewed by owners, and ratified by stakeholders.
+- Compliance: PRs that affect security, data, or availability must reference relevant sections and include testing or mitigation steps.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1 | **Ratified**: [TBD] | **Last Amended**: [TBD]
+
+Notes: This file intentionally keeps recommendations minimal and actionable; teams should expand runbooks and policies under `docs/` as needed.
